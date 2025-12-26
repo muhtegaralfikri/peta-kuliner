@@ -539,7 +539,7 @@ class _PlacesMap extends StatelessWidget {
   final List<Place> places;
   final Future<void> Function() onRefresh;
 
-  LatLng _mapCenter() {
+  LatLng _getMapCenter() {
     for (final place in places) {
       if (place.lat != null && place.lng != null) {
         return LatLng(place.lat!, place.lng!);
@@ -574,7 +574,7 @@ class _PlacesMap extends StatelessWidget {
 
     return FlutterMap(
       options: MapOptions(
-        initialCenter: _mapCenter(),
+        initialCenter: _getMapCenter(),
         initialZoom: 13,
       ),
       children: [
